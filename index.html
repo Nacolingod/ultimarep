@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Última Rep suplementos</title>
+<meta name="description" content="Última Rep, loja on-line de suplementos para treino: creatina, aminoácidos, pré-treino e proteína. Palmas, Tocantins.">
+<link rel="canonical" href="https://nacolingod.github.io/ultimarep/">
+<meta property="og:title" content="Última Rep suplementos">
+<meta property="og:description" content="Creatina, aminoácidos, pré-treino e proteína. Em breve.">
+<meta property="og:url" content="https://nacolingod.github.io/ultimarep/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p id="aviso" hidden>Estamos preparando a loja. As vendas começam em breve.</p>
+<header>
+  <a class="marca" href="#topo">Última Rep</a>
+  <nav><a href="#produtos">Produtos</a><a href="#duvidas">Dúvidas</a></nav>
+  <button id="abrir" type="button">Carrinho <b id="qtd">0</b></button>
+</header>
+<p id="volta" role="status" hidden></p>
+<main id="topo">
+<section class="capa">
+  <div>
+    <h1>O básico que você usa todo treino</h1>
+    <p>Creatina, aminoácidos, pré-treino e proteína. Poucos produtos, sem enrolação.</p>
+    <a class="bt" href="#produtos">Ver produtos</a>
+  </div>
+  <svg viewBox="0 0 640 520" role="img" aria-label="Barra carregada com anilhas coloridas">
+    <rect y="246" width="640" height="28" fill="#c9ced6"/><rect y="246" width="640" height="9" fill="#f3f5f8"/><rect y="265" width="640" height="9" fill="#8c94a0"/>
+    <g id="anilhas"></g>
+  </svg>
+</section>
+<section id="produtos" class="faixa">
+  <h2>Produtos</h2>
+  <div class="filtros"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Ex.: creatina"><div id="tipos" role="group" aria-label="Tipo de produto"></div></div>
+  <div id="lista"></div>
+  <p id="vazio" hidden>Nenhum produto encontrado. Tente outra palavra.</p>
+</section>
+<section class="passos faixa">
+  <h2>Como comprar</h2>
+  <ol><li><b>Escolha</b>Coloque os produtos no carrinho, sem cadastro.</li><li><b>Pague no site ou peça no WhatsApp</b>Pix e cartão pelo Mercado Pago, ou atendimento direto com a loja.</li><li><b>Receba em casa</b>Você vê o frete e o total antes de pagar.</li></ol>
+</section>
+<section id="duvidas" class="faixa">
+  <h2>Dúvidas</h2>
+  <details><summary>Qual é o prazo de envio?</summary><p id="prazo"></p></details>
+  <details><summary>Posso desistir da compra?</summary><p>Sim. Em compras pela internet, você tem 7 dias corridos após receber o produto para desistir e ter o dinheiro de volta, incluindo o frete (art. 49 do Código de Defesa do Consumidor).</p></details>
+  <details><summary>E se o produto chegar com defeito ou violado?</summary><p>Fale com a loja assim que perceber e mande fotos da embalagem. A troca ou devolução é por nossa conta.</p></details>
+  <details><summary>O site guarda meus dados?</summary><p>O carrinho fica salvo só no seu aparelho. No pedido pelo WhatsApp, seu nome e CEP vão na mensagem que você envia. No pagamento pelo site, nome, e-mail e endereço vão para o Mercado Pago e são usados só para cobrar e entregar. O site não vê os dados do seu cartão.</p></details>
+</section>
+</main>
+<footer>
+  <p class="alerta"><b>Suplementos não são medicamentos.</b> Não exceda a recomendação diária da embalagem e mantenha fora do alcance de crianças. Gestantes, lactantes, menores de 19 anos e pessoas com alguma doença devem consultar um médico ou nutricionista antes de usar.</p>
+  <p id="dados"></p>
+  <p><a id="zap" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a></p>
+</footer>
+<dialog id="carrinho" aria-labelledby="tc">
+  <div class="topo"><h2 id="tc">Carrinho</h2><button id="fechar" type="button">Fechar</button></div>
+  <div id="itens"></div>
+  <form id="pedido">
+  <p class="total">Produtos <b id="total"></b></p>
+  <fieldset><legend>Como você quer comprar?</legend>
+    <label class="op"><input type="radio" name="via" value="site"><span><b>Pagar agora</b>Pix ou cartão, na página segura do Mercado Pago</span></label>
+    <label class="op"><input type="radio" name="via" value="zap" checked><span><b>Pedir pelo WhatsApp</b>Tire dúvidas e combine o pagamento com a gente</span></label>
+  </fieldset>
+  <label for="nome">Seu nome</label><input id="nome" autocomplete="name" required maxlength="80">
+  <label for="cep">CEP de entrega</label><input id="cep" inputmode="numeric" autocomplete="postal-code" required pattern="\d{5}-?\d{3}" title="Digite os 8 números do CEP" maxlength="9">
+  <div id="soSite" hidden>
+    <label for="end">Endereço, número e complemento</label><input id="end" autocomplete="street-address" maxlength="150">
+    <label for="cid">Cidade e estado</label><input id="cid" maxlength="80">
+    <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" maxlength="100">
+    <p class="total">Frete <span id="vfrete"></span></p><p class="total">Total <b id="vtotal"></b></p>
+  </div>
+  <button class="bt" id="enviar" type="submit"></button><p id="msg" role="status"></p></form>
+</dialog>
+<script src="config.js"></script>
+<script src="loja.js"></script>
+</body>
+</html>
